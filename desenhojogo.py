@@ -6,6 +6,7 @@ def desenhar_forca(tentativas):
     print(" |            ")
     print(" |            ")
     print(" |            ")
+    
     if tentativas == 1:
         print(" |      (_)   ")
         print(" |            ")

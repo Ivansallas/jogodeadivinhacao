@@ -3,7 +3,14 @@
 
 import random
 
-from menujogo import escolherjogo
+
+def ler_numero(mensagem):
+    # Fica pedindo até o jogador digitar um número inteiro válido
+    while True:
+        texto = input(mensagem).strip()
+        if texto.lstrip("-").isdigit():
+            return int(texto)
+        print("Isso não é um número válido, tente de novo.")
 
 
 def jogar():
@@ -20,33 +27,40 @@ def jogar():
 
     print("Qual nível de dificuldade você deseja?")
     print("(1) Fácil (2) Médio (3) Difícil (4) Sair")
-    nivel = int(input("Defina o nível: "))
 
-    if nivel == 1:
-        totaldetentativas = 20
-    elif nivel == 2:
-        totaldetentativas = 10
-    elif nivel == 3:
-        totaldetentativas = 5
-    elif nivel == 4:
-        escolherjogo()
+    while totaldetentativas == 0:
+        try:
+            nivel = ler_numero("Defina o nível: ")
+        except EOFError:
+            return
+
+        if nivel == 1:
+            totaldetentativas = 20
+        elif nivel == 2:
+            totaldetentativas = 10
+        elif nivel == 3:
+            totaldetentativas = 5
+        elif nivel == 4:
+            return  # volta para o menu
+        else:
+            print("Nível inválido! Escolha 1, 2, 3 ou 4.")
+
+    acertou = False
 
     while totaldetentativas > 0:
         print("Você tem ", totaldetentativas, " tentativas")
 
         try:
-            chute = input("Digite o seu número: ")
+            chuteNumerico = ler_numero("Digite um número entre 1 e 50: ")
         except EOFError:
             print("Entrada encerrada. Fim do jogo.")
-            break
+            return
 
-        print("Você digitou: ", chute)
+        print("Você digitou: ", chuteNumerico)
 
-        chuteNumerico = int(chute)
-
-        if totaldetentativas == 0:
-            print("Você não tem mais tentativas. Fim do jogo.")
-            escolherjogo()
+        if chuteNumerico < 1 or chuteNumerico > 50:
+            print("Você deve digitar um número entre 1 e 50!")
+            continue  # não gasta tentativa
 
         acertou = chuteNumerico == numerosecreto
         maior = chuteNumerico > numerosecreto
@@ -54,18 +68,20 @@ def jogar():
 
         # se voce digitar qualquer numero vou verificar se acertou ou errou
         if acertou:
-            print(f"Parabéns! Você acertou! um total de {pontos} pontos")
+            print(f"Parabéns! Você acertou e fez um total de {pontos} pontos!")
             break
-
-        else:
-            if maior:
-                print("Você errou! O seu chute foi maior que o número secreto.")
-            elif menor:
-                print("Você errou! O seu chute foi menor que o número secreto.")
+        elif maior:
+            print("Você errou! O seu chute foi maior que o número secreto.")
+        elif menor:
+            print("Você errou! O seu chute foi menor que o número secreto.")
 
         totaldetentativas = totaldetentativas - 1
         pontos_perdidos = abs(numerosecreto - chuteNumerico)
         pontos = pontos - pontos_perdidos
+
+    if not acertou:
+        print(f"Suas tentativas acabaram! O número secreto era {numerosecreto}.")
+
     print("Fim do jogo")
 
 

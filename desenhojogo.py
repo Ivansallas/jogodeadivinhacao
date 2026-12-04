@@ -1,56 +1,34 @@
 def desenhar_forca(tentativas):
+    # Cada erro acrescenta uma parte do boneco (de 0 a 7 erros)
+    cabeca = "(_)" if tentativas >= 1 else "   "
+
+    if tentativas >= 4:
+        bracos = r"\|/"
+    elif tentativas == 3:
+        bracos = r"\| "
+    elif tentativas == 2:
+        bracos = r"\  "
+    else:
+        bracos = "   "
+
+    corpo = " | " if tentativas >= 5 else "   "
+
+    if tentativas >= 7:
+        pernas = r"/ \ "
+    elif tentativas == 6:
+        pernas = "/   "
+    else:
+        pernas = "    "
+
     print("  _______     ")
     print(" |/      |    ")
-    print(" |            ")
-    print(" |            ")
-    print(" |            ")
-    print(" |            ")
-    print(" |            ")
-    
-    if tentativas == 1:
-        print(" |      (_)   ")
-        print(" |            ")
-        print(" |            ")
-        print(" |            ")
-
-    if tentativas == 2:
-        print(" |      (_)   ")
-        print(r" |      \     ")
-        print(" |            ")
-        print(" |            ")
-
-    if tentativas == 3:
-        print(" |      (_)   ")
-        print(r" |      \|    ")
-        print(" |            ")
-        print(" |            ")
-
-    if tentativas == 4:
-        print(" |      (_)   ")
-        print(r" |      \|/   ")
-        print(" |            ")
-        print(" |            ")
-
-    if tentativas == 5:
-        print(" |      (_)   ")
-        print(r" |      \|/   ")
-        print(" |       |    ")
-        print(" |            ")
-
-    if tentativas == 6:
-        print(" |      (_)   ")
-        print(r" |      \|/   ")
-        print(" |       |    ")
-        print(r" |      /     ")
-
-    if tentativas == 7:
-        print(" |      (_)   ")
-        print(r" |      \|/   ")
-        print(" |       |    ")
-        print(r" |      / \   ")
-
+    print(" |      {}   ".format(cabeca))
+    print(" |      {}   ".format(bracos))
+    print(" |      {}   ".format(corpo))
+    print(" |      {}  ".format(pernas))
     print(" |            ")
     print("_|___         ")
+    print()
 
 
 def mensagem_perdedor(palavra_secreta):
